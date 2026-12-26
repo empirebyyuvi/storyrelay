@@ -1,0 +1,191 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #0b0c11;
+  --surface: #12141b;
+  --raised: #191c26;
+  --line: #262a37;
+  --line-strong: #383d4e;
+  --ink: #eceef4;
+  --muted: #959bad;
+  --faint: #656b7d;
+  --accent: #ff7a59;
+  --accent-strong: #ff8f72;
+  --accent-ink: #1c0b06;
+  --accent-soft: rgb(255 122 89 / 0.13);
+  --danger: #fb7185;
+  --ok: #34d399;
+  --warn: #fbbf24;
+  --tok-filled: #ffa48b;
+  --tok-handoff: #5eead4;
+  --tok-default: #b9aefc;
+  --tok-pending: #fcd34d;
+  --tok-missing: #fda4af;
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --bg: #f5f3ee;
+  --surface: #ffffff;
+  --raised: #f1eee8;
+  --line: #e3dfd6;
+  --line-strong: #cbc6ba;
+  --ink: #1d1e24;
+  --muted: #5d616d;
+  --faint: #8b8e99;
+  --accent: #c8411f;
+  --accent-strong: #ab3315;
+  --accent-ink: #ffffff;
+  --accent-soft: rgb(200 65 31 / 0.1);
+  --danger: #be123c;
+  --ok: #047857;
+  --warn: #a16207;
+  --tok-filled: #a8361a;
+  --tok-handoff: #0f6e63;
+  --tok-default: #5b43c4;
+  --tok-pending: #8a5a00;
+  --tok-missing: #b01038;
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-danger: var(--danger);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, ui-serif, serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Code", "JetBrains Mono", Menlo, Consolas, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button:not(:disabled),
+  select,
+  summary,
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: rgb(255 122 89 / 0.3);
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-strong) transparent;
+  }
+}
+
+@layer components {
+  .field {
+    width: 100%;
+    border-radius: 0.6rem;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+    line-height: 1.35rem;
+    color: var(--ink);
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .field::placeholder {
+    color: var(--faint);
+  }
+  .field:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+
+  .card {
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    background: var(--surface);
+  }
+
+  .eyebrow {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--faint);
+  }
+
+  /* Variable tokens. Colour and background only, so editor layers stay aligned. */
+  .tok {
+    border-radius: 4px;
+    background: color-mix(in srgb, currentColor 14%, transparent);
+    box-shadow: 0 0 0 1px color-mix(in srgb, currentColor 22%, transparent);
+  }
+  .tok-filled {
+    color: var(--tok-filled);
+  }
+  .tok-handoff {
+    color: var(--tok-handoff);
+  }
+  .tok-default {
+    color: var(--tok-default);
+  }
+  .tok-pending {
+    color: var(--tok-pending);
+  }
+  .tok-missing {
+    color: var(--tok-missing);
+  }
+
+  /* The highlight layer and the textarea must share identical text metrics. */
+  .editor-layer {
+    margin: 0;
+    padding: 1rem;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 1.7;
+    letter-spacing: normal;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+    tab-size: 2;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.animate-rise {
+  animation: rise 0.22s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
