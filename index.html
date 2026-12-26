@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="StoryRelay: turn one story idea into a reusable multi-agent prompt workflow. Local-first, open source, no API keys."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23ff7a59'/%3E%3Cpath d='M9 22 16 10l7 12' fill='none' stroke='%231c0b06' stroke-width='2.4'/%3E%3Ccircle cx='9' cy='22' r='3.2' fill='%231c0b06'/%3E%3Ccircle cx='16' cy='10' r='3.2' fill='%231c0b06'/%3E%3Ccircle cx='23' cy='22' r='3.2' fill='%23fff' stroke='%231c0b06' stroke-width='2'/%3E%3C/svg%3E"
+    />
+    <script>
+      // Apply the saved theme before first paint.
+      try {
+        if (localStorage.getItem("storyrelay:theme") === "light") document.documentElement.dataset.theme = "light";
+      } catch (e) {}
+    </script>
+    <title>StoryRelay: one idea, a whole crew</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
